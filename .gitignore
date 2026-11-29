@@ -1,0 +1,16 @@
+node_modules/
+runtime/
+backups/
+session-state/
+.omx/
+config.json
+*.private.*
+token*.txt
+connection-url*.txt
+*.log
+*.jsonl
+*.pid
+*.tmp
+verification.json
+*-verification.json
+system-proxy*.json

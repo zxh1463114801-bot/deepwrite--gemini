@@ -1,0 +1,12 @@
+{
+  "publicUrl": "http://127.0.0.1:18745",
+  "port": 18745,
+  "deepwriteExe": "D:\\Apps\\DeepWrite\\DeepWrite.exe",
+  "cloudflaredExe": "D:\\Tools\\cloudflared.exe",
+  "clientId": "GENERATED_BY_CONFIGURE",
+  "clientSecret": "GENERATED_BY_CONFIGURE",
+  "approvalKey": "GENERATED_BY_CONFIGURE",
+  "staticAccessToken": "GENERATED_BY_CONFIGURE",
+  "sessionStateFile": "ABSOLUTE_RUNTIME_PATH/session-state/sessions.private.json",
+  "transportTraceFile": "ABSOLUTE_RUNTIME_PATH/transport-trace.jsonl"
+}

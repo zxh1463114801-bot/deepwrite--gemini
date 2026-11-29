@@ -1,0 +1,14 @@
+{
+  "name": "deepwrite-gemini-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows 上将 Gemini 网页 MCP 请求转发到本机 DeepWrite，附部署和排错记录",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test bridge/*.test.cjs scripts/*.test.cjs",
+    "check": "node scripts/check.cjs",
+    "verify": "node scripts/verify.cjs",
+    "trace": "node scripts/trace-summary.cjs"
+  }
+}
