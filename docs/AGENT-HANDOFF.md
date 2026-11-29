@@ -9,7 +9,8 @@
 ## 目标与边界
 
 - 仓库：<https://github.com/zxh1463114801-bot/deepwrite--gemini>。
-- 先阅读 README、DEPLOYMENT、TROUBLESHOOTING 和 VERIFICATION，再执行配置、检查和连接。
+- 先阅读 README、USAGE、DEPLOYMENT、TROUBLESHOOTING 和 VERIFICATION，再执行配置、检查和连接。
+- 网页使用要求：每次选择 **Task**，不使用 **Chat** 执行本项目的 DeepWrite 操作；在输入框用 `@` 点选 **DeepWrite 网页**，确认应用标签出现后才发任务，不能只粘贴同名字样。
 - 依实际安装路径与现有账号入口工作，不照搬其它电脑的用户名、D 盘路径、代理端口、作品 ID、会话或密钥。
 - 默认原生模式即可；双对话插件只有在本机已安装且用户需要时才配置。
 - 尽量后台执行。不要为了测试切换用户前台、关闭所有浏览器进程或重启现有正式网关。
@@ -23,7 +24,7 @@
 4. 打开 DeepWrite并确认主界面就绪。`start.ps1 -LocalOnly` 后跑只读 verify.cjs。按原始 `external.*` 错误处理授权；不能改权限文件绕过拒绝。
 5. 运行 start.ps1 建立公网入口，再跑 `verify.cjs --public`。检查真实状态结果，不能只访问一个健康页。
 6. 将私有 URL 文件的完整内容填入用户 Gemini 的 MCP Server URL 输入框，不在报告里展示。用户已经明确授权连接时，继续完成连接操作；确需登录/敏感凭据时由用户本人处理。
-7. 让 Gemini 在该连接对应的对话中调用 get_app_status 和 list_works，核对真实请求及返回。需要网页人工确认时说明具体阻碍，不编造已连接。
+7. 在 Gemini 网页选择 **Task** 模式，用 `@` 点选 **DeepWrite 网页** 应用，确认标签存在，再调用 get_app_status 和 list_works，核对真实请求及返回。需要网页人工确认时说明具体阻碍，不编造已连接；没有 Task 或应用选项时记录阻碍，不用普通 Chat 回复替代验收。
 8. 对我同意的独立文档，让 Gemini 完成一次完整读取、使用最新 baseRevision 写入、完整回读；对应网关、原生审计与保存记录。不要由部署智能体代替 Gemini 写出结果来冒充网页验收。
 9. 说明启动、停止、重启电脑后如何恢复，以及 Quick Tunnel 地址变更如何更新。清理自己创建的临时测试会话和测试服务，保留用户需要的部署。
 

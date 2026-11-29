@@ -103,11 +103,14 @@ Quick Tunnel 使用随机 `trycloudflare.com` 域名。重启后可能变化，�
 2. 打开 [Gemini Developer Mode](https://gemini.google.com/devmode)，或从当前网页设置进入相应功能。创建自定义应用，名称可设为“DeepWrite 网页”。界面名称以账号当前显示为准。
 3. 填入 URL，查看可用工具和隐私说明，点击 Connect。如果按钮不可用，先查看必填项、连接检查、协议确认和真实错误，不能只归因于浏览器品牌。
 4. 本路线没有本地 OAuth 密码输入步骤。若出现旧的 `authorization_form_missing` / OAuth 授权页，应回到此处核对连接配置和服务地址，不能反复刷新旧表单。
-5. 在该连接对应的网页对话里明确选中/引用此应用。先发送只读提示，核对网页事件和本机日志。
+5. 在 Gemini 网页选择 **Task（任务）模式，不使用 Chat（聊天）模式**执行本项目的 DeepWrite 操作。发送每次任务前都核对当前模式。
+6. 在输入框键入 `@`，从菜单点选已连接的 **DeepWrite 网页**，确认应用标签出现，再发送只读提示，核对网页事件和本机日志。应用名称不同则选择实际连接名；只粘贴 `@DeepWrite 网页` 普通文字不能代替选择应用。
 
 建议首条提示：
 
-> 请使用已连接的 DeepWrite 工具调用 get_app_status，然后 list_works。只报告应用版本、是否就绪和作品名称，不读取正文，不写入，不启动代理。工具失败请报告原始错误码。
+> @DeepWrite 网页 请调用 get_app_status，然后 list_works。只报告应用版本、是否就绪和作品名称，不读取正文，不写入，不启动代理。工具失败请报告原始错误码。
+
+上面的 `@DeepWrite 网页` 表示实际选中的应用标签。每次使用的完整注意事项见[使用说明](USAGE.md)。
 
 只有本机日志确实收到来自这次网页操作的工具调用，且网页显示成功结果，才记录“Gemini 实际调用通过”。网页“已连接”不替代这一检查。
 
@@ -115,9 +118,9 @@ Quick Tunnel 使用随机 `trycloudflare.com` 域名。重启后可能变化，�
 
 先由用户明确指定或同意创建一个独立测试短篇/文档，不在真实小说上写测试标记。将测试目标的实际 ID 提供给 Gemini，不能使用别的电脑的作品 ID。
 
-建议提示：
+保持 **Task** 模式，并实际 `@` 选择应用后发送：
 
-> 仅操作这一个独立测试文档。先完整 read_document，沿 nextOffset 读取到 null，记录最新 revision。保留原内容，按本次明确要求添加测试标记，用该 revision 作为 baseRevision 调用 write_document。写入成功后再次完整 read_document，确认标记、全文和新版本。不要操作正式小说。若有版本冲突先重新读取并重新评估，不重放旧内容。最后报告读、写、回读各自是否成功。
+> @DeepWrite 网页 仅操作这一个独立测试文档。先完整 read_document，沿 nextOffset 读取到 null，记录最新 revision。保留原内容，按本次明确要求添加测试标记，用该 revision 作为 baseRevision 调用 write_document。写入成功后再次完整 read_document，确认标记、全文和新版本。不要操作正式小说。若有版本冲突先重新读取并重新评估，不重放旧内容。最后报告读、写、回读各自是否成功。
 
 再按[验证手册](VERIFICATION.md)交叉核对网关、DeepWrite 审计和回读。只读 `verify.cjs` 不会代替 Gemini 执行这次写入。
 
